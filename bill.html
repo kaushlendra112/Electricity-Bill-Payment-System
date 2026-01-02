@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Details</title>
+    <link rel="stylesheet" href="./public/cssFiles/bill.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Bill Details</h2>
+        <div class="details">
+            <div class="details-row">
+                <span>K Number:</span>
+                <span id="kNumber">K001</span>
+            </div>
+            <div class="details-row">
+                <span>Meter Number:</span>
+                <span id="meterNumber">MTR001</span>
+            </div>
+            <div class="details-row">
+                <span>Bill Start Date:</span>
+                <span id="billStartDate">2024-11-01</span>
+            </div>
+            <div class="details-row">
+                <span>Bill End Date:</span>
+                <span id="billEndDate">2024-11-30</span>
+            </div>
+            <div class="details-row">
+                <span>Units Consumed:</span>
+                <span id="unitsConsumed">150.5</span>
+            </div>
+            <div class="details-row">
+                <span>Total Amount:</span>
+                <span id="totalAmount">₹1200.75</span>
+            </div>
+            <div class="details-row">
+                <span>Due Date:</span>
+                <span id="dueDate">2024-12-15</span>
+            </div>
+            <div class="details-row">
+                <span>Payment Status:</span>
+                <span id="paymentStatus">Pending</span>
+            </div>
+        </div>
+        <div class="button-container">
+            <button id="proceedToPay">Proceed to Pay</button>
+        </div>
+    </div>
+
+    <script>
+        // Button action
+        document.getElementById("proceedToPay").addEventListener("click", async (e) => {
+            e.preventDefault(); // Prevent immediate redirection
+
+            try {
+                // Fetch bill details from the server
+                const response = await fetch('https://localhost:3000/api/bills');
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch bill details");
+                }
+
+                const data = await response.json(); // Parse JSON data
+
+                // Populate data into HTML
+                document.getElementById("kNumber").textContent = data.k_number || "N/A";
+                document.getElementById("meterNumber").textContent = data.meter_number || "N/A";
+                document.getElementById("billStartDate").textContent = data.bill_start_date || "N/A";
+                document.getElementById("billEndDate").textContent = data.bill_end_date || "N/A";
+                document.getElementById("unitsConsumed").textContent = data.unit_consumed || "N/A";
+                document.getElementById("totalAmount").textContent = `₹${data.total_amount?.toFixed(2) || "0.00"}`;
+                document.getElementById("dueDate").textContent = data.due_date || "N/A";
+                document.getElementById("paymentStatus").textContent = data.payment_status || "N/A";
+
+                // Redirect to payment page after populating data
+                window.location.href = "payMethod.html";
+            } catch (error) {
+                console.error('Error:', error);
+                window.location.href = "payMethod.html";
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

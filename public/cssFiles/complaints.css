@@ -1,0 +1,112 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #66b2ff, #0056b3);
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container Styling */
+.container {
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 700px;
+    width: 90%;
+    margin-top: 50px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+    opacity: 0;
+    transform: translateY(-20px);
+    }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+}
+
+/* Heading Styling */
+h2 {
+    text-align: center;
+    color: #0056b3;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+/* Complaints Section */
+.complaint {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.complaint:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.complaint h3 {
+    margin: 0 0 5px;
+    color: #0056b3;
+}
+
+.complaint p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.complaint span {
+    display: block;
+    font-size: 0.9em;
+    color: #999;
+}
+
+/* Input and Button Styling */
+.status-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #0056b3;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #003d80;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+    padding: 15px 20px;
+    }
+
+    h2 {
+    font-size: 1.5rem;
+    }
+
+    button {
+    font-size: 13px;
+    }
+}

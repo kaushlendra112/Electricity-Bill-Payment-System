@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Management</title>
+    <link rel="stylesheet" href="./public/cssFiles/index.css">
+    <link rel="stylesheet" href="./public/cssFiles/form.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Electricity Billing</div>
+        <ul class="nav-links">
+            <li><a href="#" id="connectionRequest">Connection Request</a></li>
+            <li class="login-box">
+                <a class="login-btn" href="" id="login">Login</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Modal for Connection Form -->
+    <div id="connectionModel" class="model">
+        <div class="model-content">
+          <span class="close-btn" id="closeConnectionModel">&times;</span>
+          <h1 class="title">Connection Request Form</h1>
+          <form class="payment-form">
+              <div class="form-group">
+                  <input type="text" id="firstName" name="firstName" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                  <input type="tel" id="number" name="number" placeholder="Enter your Mobile number" required>
+              </div>
+              <div class="form-group">
+                  <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="state" name="state" placeholder="Enter your state" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="district" name="district" placeholder="Enter your district" required>
+            </div>
+              <div class="form-group">
+                <textarea id="address" name="address" placeholder="Enter your address" rows="8" cols="51"></textarea>
+              </div>
+              <div class="form-group">
+                <input type="number" id="pin" name="pin" placeholder="Pin Code" required max="999999">
+              </div>
+              <button type="submit" class="submit-btn">Submit</button>
+          </form>
+        </div>
+    </div>
+
+    <div id="loginModel" class="model">
+        <div class="model-content">
+            <span class="close-btn" id="closeLoginModel">&times;</span>
+            <h1 class="title">Login Form</h1>
+            <form class="payment-form" id="login_form" method="post">
+                <div>
+                    <input type="radio" id="staff" name="role" value="staff">
+                    <label for="staff"> Login as a Staff</label>
+                    <br>
+                    <input type="radio" id="user" name="role" value="user">
+                    <label for="user"> Login as a Customer</label>
+                </div>
+                
+                <!-- Field to be updated based on the role -->
+                <div id="dynamicField"></div>
+            </form>
+        </div>
+    </div>    
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome to the Electricity Billing System</h1>
+            <p>Manage your electricity bills effortlessly.</p>
+            <a href="#" onclick="alert('You need to login first.')" class="btn-primary">Pay Bill</a>
+        </div>
+    </section>
+
+    <!-- Subsidy Scheme Section -->
+    <section id="subsidy-scheme">
+      <h2>Subsidy Schemes</h2>
+      <div class="scrolling-schemes">
+          <div class="scheme"><b>Subsidy for Low-Income Households</b> <p>10% discount for rural areas.</p> </div>
+          <div class="scheme"><b>Rural Electrification Subsidy</b> <p>5% discount for low-income households.</p> </div>
+          <div class="scheme"><b>Subsidy for Agricultural Consumers</b> <p>Energy-efficient home reward.</p> </div>
+          <div class="scheme"><b>Renewable Energy Subsidies</b> <p>Senior citizen benefits up to 8% off.</p> </div>
+          <div class="scheme"><b>Subsidies for Senior Citizens</b> <p>Energy-efficient home reward.</p> </div>
+          <div class="scheme"><b>Subsidy for Small Businesses</b> <p>Senior citizen benefits up to 8% off.</p> </div>
+      </div>
+    </section>
+
+    <!-- Services Section with Dropdown -->
+    <section id="subsidy-scheme">
+      <h2>Our Services</h2>
+      <div class="scrolling-schemes">
+          <!-- <div class="scheme"><b>Subsidy for Low-Income Households</b> <p>10% discount for rural areas.</p> </div>
+          <div class="scheme"><b>Rural Electrification Subsidy</b> <p>5% discount for low-income households.</p> </div> -->
+          <div class="scheme"><b>Payment Tracking and Support</b> <p>Customers can Track payment statuses, access their receipts, and handle overdue accounts.</p> </div>
+          <div class="scheme"><b>Tariff and Subsidy Information</b> <p>Customers can apply for subsidy schemes if they eligible</p> </div>
+          <div class="scheme"><b>Service Requests and Maintenance</b> <p>Customers can request services like meter checks, installations, or upgrades</p> </div>
+          <div class="scheme"><b>Complaint and Feedback Handling</b> <p>Users Can rate services and suggest improvements.</p> </div>
+      </div>
+    </section> 
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Electricity Billing. All rights reserved.</p>
+    </footer>
+
+    <script src="jsFiles/index.js"></script>
+    <script src="jsFiles/login.js"></script>
+    <script src="jsFiles/log.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connection Requests</title>
+  <link rel="stylesheet" href="./public/cssFiles/connectionRequest.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Connection Requests</h2>
+    <ul class="request-list" id="request-list">
+      <!-- Connection requests will be injected here -->
+    </ul>
+  </div>
+
+  <script>
+    // Fetch connection requests from the server
+    async function loadConnectionRequests() {
+      try {
+        const response = await fetch('http://localhost:5500/connectionrequest/data');
+        const requests = await response.json();
+        
+        const requestList = document.getElementById('request-list');
+        requestList.innerHTML = ''; // Clear any existing content
+
+        requests.forEach(request => {
+          const listItem = document.createElement('li');
+          listItem.classList.add('request-item');
+
+          const infoDiv = document.createElement('div');
+          infoDiv.innerHTML = `
+            <h3>Name: ${request.name}</h3>
+            <p>Contact: ${request.contact}</p>
+            <p>Email: ${request.email}</p>
+            <p>State: ${request.state}</p>
+            <p>District: ${request.district}</p>
+            <p>Pincode: ${request.pincode}</p>
+            <p>User Type: ${request.user_type}</p>
+            <p>Address: ${request.address}</p>
+            <p>Request Date: ${new Date(request.request_date).toLocaleDateString()}</p>
+          `;
+
+          const buttonContainer = document.createElement('div');
+          buttonContainer.classList.add('button-container');
+
+          const approveButton = document.createElement('button');
+          approveButton.textContent = 'Approve';
+          approveButton.classList.add('approve-btn');
+          approveButton.onclick = () => approveRequest(request.request_number);
+
+          const declineButton = document.createElement('button');
+          declineButton.textContent = 'Decline';
+          declineButton.classList.add('decline-btn');
+          declineButton.onclick = () => declineRequest(request.request_number);
+
+          buttonContainer.appendChild(approveButton);
+          buttonContainer.appendChild(declineButton);
+
+          listItem.appendChild(infoDiv);
+          listItem.appendChild(buttonContainer);
+          requestList.appendChild(listItem);
+        });
+      } catch (error) {
+        console.error('Error loading connection requests:', error);
+      }
+    }
+
+    // Approve request
+    async function approveRequest(requestId) {
+      try {
+        const response = await fetch(`http://localhost:5500/connectionrequest/approve-request/${requestId}`, {
+          method: 'POST',
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          alert(result.message);
+          loadConnectionRequests(); // Reload the list after approval
+        } else {
+          alert('Error approving request');
+        }
+      } catch (error) {
+        console.error('Error approving request:', error);
+      }
+    }
+
+    // Decline request
+    async function declineRequest(requestId) {
+      try {
+        const response = await fetch(`http://localhost:5500/connectionrequest/decline-request/${requestId}`, {
+          method: 'DELETE',
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          alert(result.message);
+          loadConnectionRequests(); // Reload the list after deletion
+        } else {
+          alert('Error declining request');
+        }
+      } catch (error) {
+        console.error('Error declining request:', error);
+      }
+    }
+
+    // Load connection requests on page load
+    window.onload = loadConnectionRequests;
+  </script>
+</body>
+</html>

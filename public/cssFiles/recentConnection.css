@@ -1,0 +1,64 @@
+body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f4f4f4;
+      min-height: 100vh;
+      margin: 0;
+    }
+    
+    /* Style for the customer table */
+#customerTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Header styling */
+#customerTable thead {
+  background-color: #f4f4f9;
+}
+
+#customerTable th {
+  padding: 10px;
+  text-align: left;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 14px;
+}
+
+/* Table rows styling */
+.rowclass {
+  background-color: #f9f9f9;
+  transition: background-color 0.3s ease;
+}
+
+.rowclass:hover {
+  background-color: #f1f1f1; /* Changes color on hover */
+}
+
+/* Table cells styling */
+#customerTable td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+  font-size: 13px;
+}
+
+/* Styling for the table body */
+#customerTableBody {
+  background-color: #fff;
+}
+
+/* Optional: Style for alternating row colors for better readability */
+#customerTable tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Optional: Table border */
+#customerTable, #customerTable th, #customerTable td {
+  border: 1px solid #ddd;
+}

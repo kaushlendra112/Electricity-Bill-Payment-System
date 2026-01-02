@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recent Connections</title>
+  <link rel="stylesheet" href="./public/cssFiles/recentConnection.css">
+</head>
+<body>
+  <div class="container">
+    <h2 style="text-align: center;">Recent Connections</h2>
+    <ul class="connection-list" id="connection-list">
+      <table id="customerTable">
+        <thead>
+          <tr>
+            <th>K Number</th>
+            <th>Meter Number</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>State</th>
+            <th>District</th>
+            <th>Address</th>
+            <th>Pincode</th>
+            <th>Connection Date</th>
+            <th>User Type</th>
+          </tr>
+        </thead>
+        <tbody id="customerTableBody">
+          <!-- Rows will be dynamically added here -->
+        </tbody>
+      </table>
+    </ul>
+  </div>
+
+  <script>
+    // Fetch recent connections from the server
+    async function loadRecentConnections() {
+      try {
+        const response = await fetch('http://localhost:5500/recentconnection/data');
+        const connections = await response.json();
+        
+        // Assuming 'connections' is an array of customer objects, e.g., fetched from the database
+        const connectionList = document.getElementById('customerTableBody'); // Table body where rows will be added
+
+        connections.forEach(connection => {
+          // Create a new table row (<tr>) for each connection
+          const row = document.createElement('tr');  
+          row.classList.add('rowclass')
+
+          // Create and append each cell (<td>) with the connection data
+          const kNumberCell = document.createElement('td');
+          kNumberCell.textContent = connection.k_number;
+
+          const meterNumberCell = document.createElement('td');
+          meterNumberCell.textContent = connection.meter_number;
+
+          const nameCell = document.createElement('td');
+          nameCell.textContent = connection.name;
+
+          const contactCell = document.createElement('td');
+          contactCell.textContent = connection.contact;
+
+          const emailCell = document.createElement('td');
+          emailCell.textContent = connection.email;
+
+          const stateCell = document.createElement('td');
+          stateCell.textContent = connection.state;
+
+          const districtCell = document.createElement('td');
+          districtCell.textContent = connection.district;
+
+          const addressCell = document.createElement('td');
+          addressCell.textContent = connection.address;
+
+          const pincodeCell = document.createElement('td');
+          pincodeCell.textContent = connection.pincode;
+
+          const connectionDateCell = document.createElement('td');
+          connectionDateCell.textContent = new Date(connection.connection_date).toLocaleString();
+
+          const userTypeCell = document.createElement('td');
+          userTypeCell.textContent = connection.user_type;
+
+          // Append each cell to the row
+          row.appendChild(kNumberCell);
+          row.appendChild(meterNumberCell);
+          row.appendChild(nameCell);
+          row.appendChild(contactCell);
+          row.appendChild(emailCell);
+          row.appendChild(stateCell);
+          row.appendChild(districtCell);
+          row.appendChild(addressCell);
+          row.appendChild(pincodeCell);
+          row.appendChild(connectionDateCell);
+          row.appendChild(userTypeCell);
+
+          // Append the row to the table body
+          connectionList.appendChild(row);
+        });
+
+      } catch (error) {
+        console.error('Error loading recent connections:', error);
+      }
+    }
+
+    // Load recent connections on page load
+    window.onload = loadRecentConnections;
+  </script>
+</body>
+</html>

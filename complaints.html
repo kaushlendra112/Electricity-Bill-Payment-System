@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaints</title>
+  <link rel="stylesheet" href="./public/cssFiles/complaints.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1 class="logo" style="color: #f4f4f4; padding: 20px; border-radius: 10px;">complaint Staff Portal</h1>
+    <ul class="nav-links">
+</nav>
+
+<div class="container">
+  <h2>Complaints</h2>
+  <div id="complaints-container"></div>
+</div>
+
+<script>
+  // Fetch complaints from the server
+  async function loadComplaints() {
+  try {
+    const response = await fetch('http://localhost:5500/complaints/data');
+    const complaints = await response.json();
+
+    console.log(complaints);
+
+    const container = document.getElementById('complaints-container');
+    container.innerHTML = ''; // Clear existing content
+
+    complaints.forEach(complaint => {
+      const complaintDiv = document.createElement('div');
+      complaintDiv.classList.add('complaint');
+
+      const userName = document.createElement('h3');
+      userName.textContent = complaint.k_number;
+
+      const complaintType = document.createElement('p');
+      complaintType.textContent = complaint.type;
+
+      const complaintText = document.createElement('p');
+      complaintText.textContent = complaint.description;
+
+      const date = document.createElement('span');
+      date.textContent = new Date(complaint.complaint_date).toLocaleString();
+
+      // Add input field and button for status submission
+      const statusInput = document.createElement('input');
+      statusInput.type = 'text';
+      statusInput.placeholder = 'Enter status';
+      statusInput.classList.add('status-input');
+
+      const submitButton = document.createElement('button');
+      submitButton.textContent = 'Submit Status';
+      submitButton.addEventListener('click', async () => {
+        const newStatus = statusInput.value;
+        if (newStatus) {
+          await submitStatus(complaint.complaint_id, newStatus);
+          statusInput.value = ''; // Clear input after submission
+        }
+      });
+
+      complaintDiv.appendChild(userName);
+      complaintDiv.appendChild(complaintText);
+      complaintDiv.appendChild(date);
+      complaintDiv.appendChild(statusInput);
+      complaintDiv.appendChild(submitButton);
+
+      container.appendChild(complaintDiv);
+    });
+  } catch (error) {
+    console.error('Error loading complaints:', error);
+  }
+}
+
+  // Function to submit the complaint status to the server
+  async function submitStatus(complaintId, status) {
+    try {
+      const response = await fetch(`http://localhost:5500/complaints/${complaintId}/status`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ status }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update status');
+      }
+
+      console.log('Status updated successfully');
+    } catch (error) {
+      console.error('Error updating status:', error);
+    }
+  }
+
+
+  // Load complaints when the page loads
+  window.onload = loadComplaints;
+</script>
+
+</body>
+</html>

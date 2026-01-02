@@ -1,0 +1,198 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f9;
+    color: #333;
+    overflow-x: hidden;
+  }
+  
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #003366;
+    padding: 1rem 2rem;
+    color: white;
+  }
+  
+  .navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+  }
+  
+  .nav-links li {
+    display: inline;
+    margin: 0 1rem;
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  
+  .nav-links a:hover {
+    color: #66b2ff;
+  }
+  
+  .profile{
+    border: #fff solid 1px;
+    padding: 2px 8px;
+    border-radius: 50%;
+  }
+  
+  /* Hero Section */
+  .hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #003366;
+    color: white;
+    height: 60vh;
+    text-align: center;
+  }
+  
+  .hero-section .hero-content {
+    max-width: 600px;
+  }
+  
+  .hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .btn-primary {
+    padding: 0.8rem 1.5rem;
+    background-color: #66b2ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  
+  .btn-primary:hover {
+    background-color: #559ace;
+  }
+  
+  /* Section Styles */
+  .section {
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  
+  .section h2 {
+    font-size: 2rem;
+    color: #003366;
+    margin-bottom: 1rem;
+  }
+  
+  .section p {
+    font-size: 1rem;
+    color: #666;
+  }
+  
+  /* Subsidy Scheme Section */
+  #subsidy-scheme {
+    padding: 2rem;
+    background-color: #f8f9fa;
+    text-align: center;
+  }
+  
+  #subsidy-scheme h2 {
+    font-size: 2rem;
+    color: #003366;
+    margin-bottom: 1rem;
+  }
+  
+  .scrolling-schemes {
+    display: flex;
+    overflow: hidden;
+    white-space: wrap;
+    gap: 1rem;
+  }
+  
+  .scheme {
+    width: 230px; 
+    height:260px;
+    padding: 1rem;
+    background-color: #e0e7ff;
+    color: #003366;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Dropdown Container */
+  .dropdown {
+    position: relative; /* Makes .dropdown-content position relative to this element */
+  }
+  
+  /* Dropdown Button */
+  .dropdown .dropbtn {
+    cursor: pointer;
+  }
+  
+  /* Dropdown Content */
+  .dropdown-content {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Positions it directly below the dropdown button */
+    left: 0;
+    background-color: #133E87;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 4px;
+  }
+  
+  /* Dropdown Links */
+  .dropdown-content a {
+    color: white;
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    display: block;
+    font-size: 1rem;
+  }
+  
+  /* Show Dropdown Content on Hover */
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  
+  /* Show the dropdown content on hover */
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  /* Footer */
+  .footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+  }

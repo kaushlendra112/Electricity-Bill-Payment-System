@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./public/cssFiles/form.css">
+    <link rel="stylesheet" href="./public/cssFiles/home.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Electricity Billing</div>
+        <ul class="nav-links">
+            <li><a href="./home.html">Home</a></li>
+            <li><a href="./bill.html" >Bill Payment</a></li>
+            <li class="dropdown">
+              <a href="#services" class="dropbtn">Services</a>
+              <div class="dropdown-content">
+                  <a href="#" id="complain">Complain</a>
+                  <a href="#">Billing History</a>
+                  <a href="#">Usage Analysis</a>
+              </div>
+            </li>
+            <li>
+                <a href="./profile.html" class="profile" title="profile"><i class="fa-solid fa-user"></i></a>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="complainModel" class="model">
+        <div class="model-content">
+          <span class="close-btn" id="closeComplainModel">&times;</span>
+          <h1 class="title">Complaint Form</h1>
+          <form class="payment-form" id="complaintForm" method="post" action="">
+            <div class="form-group">
+              <label for="complaintType">Complaint Type</label>
+              <select id="complaintType" name="complaintType" class="dropdwn">
+                <option value="" disabled selected>Select type of complaint</option>
+                <option value="billing">Billing Issue</option>
+                <option value="meterRelated">Meter Related Issue</option>
+                <option value="powerOutage">Power Outage</option>
+                <option value="service">Service Disruption</option>
+                <option value="technical">Technical Support</option>
+                <option value="powerTheft">Power Theft</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+  
+            <div class="form-group">
+              <label for="complaints">Complaint Details</label>
+              <textarea id="complaints" name="complaints" placeholder="Describe your complaint" rows="8"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+          </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome to the Electricity Billing System</h1>
+            <p>Manage your electricity bills effortlessly.</p>
+            <a href="#" class="btn-primary">View Bill</a>
+        </div>
+    </section>
+
+    <!-- Payment Section with Embedded Form -->
+<section id="billPay" class="section">
+    <h2>Bill Payment</h2>
+    <p>Fill in your details to proceed with the bill payment. Our secure payment system allows you to quickly settle your electricity bills online. Simply enter your customer details, review the amount, and choose from multiple payment options including credit card, debit card, and digital wallets. Ensure all information is correct before proceeding to confirm your payment.</p>
+  </section> 
+  
+  <!-- Services Section with Dropdown -->
+  <section id="services" class="section">
+    <h2>Services</h2>
+    <p>Explore the variety of services we offer to make bill management easier and faster. From automatic bill reminders to detailed usage tracking and billing history, our platform is designed to provide you with the tools you need to manage your electricity account efficiently. Choose from a list of services tailored to your needs and preferences.</p>
+  </section> 
+  
+  <!-- Subsidy Section -->
+  <section id="subsidy" class="section">
+    <h2>Subsidy</h2>
+    <p>Check if you are eligible for government subsidies on your electricity bill and learn how to apply. Our platform provides clear guidelines on eligibility criteria, application process, and required documents. You can also view a list of available subsidy schemes that could significantly reduce your monthly bill.</p>
+  </section> 
+  
+  <!-- Complain Section -->
+  <section id="complain" class="section">
+    <h2>Complain</h2>
+    <p>Report any issues you have with billing or service through our easy-to-use complaint submission system. Our team is dedicated to resolving your concerns swiftly. Whether it's a discrepancy in your bill, service interruptions, or other issues, submit your complaint here, and we’ll get back to you with a resolution.</p>
+  </section>
+  
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Electricity Billing. All rights reserved.</p>
+    </footer>
+
+    <script src="jsFiles/payment.js"></script>
+    <script src="jsFiles/complain.js"></script>
+</body>
+</html>
